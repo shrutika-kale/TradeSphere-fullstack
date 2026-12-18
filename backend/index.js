@@ -217,8 +217,14 @@ app.post("/newOrder", async (req, res) =>{
 
 
 
-app.listen(PORT, () =>{
-    console.log("App started!");
-    mongoose.connect(uri);
-    console.log("Db connected!");
+mongoose.connect(uri)
+.then(() => {
+    console.log("MongoDB connected!");
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+})
+.catch((err) => {
+    console.error("MongoDB connection error:", err);
 });
